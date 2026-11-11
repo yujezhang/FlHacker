@@ -3,8 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -19,6 +21,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Keep application version unchanged
+        run: grep -Fx 'version: 1.0.0+1' pubspec.yaml
       - name: Generate Android scaffold
         run: flutter create --platforms=android --project-name=flhacker --org=dev.flhacker --no-pub .
       - name: Enable internet permission
@@ -31,8 +35,10 @@ jobs:
           p.write_text(s)
           PY
       - run: flutter pub get
-      - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Analyze Dart
+        run: flutter analyze --no-fatal-warnings --no-fatal-infos
+      - name: Run tests
+        run: flutter test
       - name: Build release APK
         run: flutter build apk --release
       - name: SHA256
