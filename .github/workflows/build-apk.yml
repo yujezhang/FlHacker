@@ -22,7 +22,8 @@ jobs:
           channel: stable
           cache: true
       - name: Keep application version unchanged
-        run: grep -Fx 'version: 1.0.0+1' pubspec.yaml
+        run: |
+          grep -Fx 'version: 1.0.0+1' pubspec.yaml
       - name: Generate Android scaffold
         run: flutter create --platforms=android --project-name=flhacker --org=dev.flhacker --no-pub .
       - name: Enable internet permission
