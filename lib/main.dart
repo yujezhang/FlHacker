@@ -248,7 +248,7 @@ class _ReaderState extends State<Reader> {
     final scheme = p.Theme.of(context).colorScheme;
     final list = tab == 0 ? stories : tab == 1 ? results : saved;
     return p.PrismScaffold(
-      bar: p.ScaffoldBar(builder: (context) => p.AppBar(
+      bar: p.ScaffoldBar(isCompact: false, listenable: ChangeNotifier(), loading: ValueNotifier(false), builder: (context) => p.AppBar(
         title: Text(tab == 0 ? 'FlHacker' : tab == 1 ? 'Search' : 'Saved'),
         actions: [
           p.TextButton(onPressed: widget.onTheme, child: const Text('Theme')),
@@ -276,7 +276,7 @@ class _ReaderState extends State<Reader> {
               timer?.cancel();
               timer = Timer(const Duration(milliseconds: 400), () => doSearch());
             },
-            onSubmitted: (value) => doSearch()),
+            onSubmitted: () => doSearch()),
           const SizedBox(height: 20),
         ],
         if (error.isNotEmpty) Text(error, style: TextStyle(color: scheme.primary)),
@@ -333,7 +333,7 @@ class _DetailState extends State<Detail> {
     final scheme = p.Theme.of(context).colorScheme;
     final item = widget.item;
     return p.PrismScaffold(
-      bar: p.ScaffoldBar(builder: (context) => p.AppBar(
+      bar: p.ScaffoldBar(isCompact: false, listenable: ChangeNotifier(), loading: ValueNotifier(false), builder: (context) => p.AppBar(
         title: const Text('Story'),
         leading: p.IconButton(icon: const Text('‹', style: TextStyle(fontSize: 28)),
           onPressed: () => Navigator.of(context).pop()))),
